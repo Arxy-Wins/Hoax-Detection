@@ -1,0 +1,128 @@
+/* Reset & Font Global */
+body {
+  margin: 0; padding: 0;
+  width: 360px; height: 600px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Container Utama */
+.container {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  color: white;
+  transition: background 0.5s ease; /* Efek transisi halus saat ganti warna */
+}
+
+
+/* === WARNA BACKGROUND (SESUAI GAMBAR) === */
+
+/* State OFF (Gambar 6 - Gradasi Merah ke Pink Pucat) */
+.state-off {
+  background: linear-gradient(180deg, #FF5F6D 0%, #FFC371 100%);
+  /* Atau opsi lain yang lebih mirip gambar 3/6: */
+  background: linear-gradient(to bottom, #ff4b2b, #ff416c); 
+}
+
+/* State ON (Gambar 7 - Gradasi Biru Langit ke Biru Pucat) */
+.state-on {
+  background: linear-gradient(180deg, #00c6ff 0%, #0072ff 100%);
+  /* Atau opsi lain yang lebih mirip gambar 7: */
+  background: linear-gradient(to bottom, #2193b0, #6dd5ed);
+}
+
+/* Report BG (Gambar 8 - Biru Tua Gelap Solid) */
+.report-bg {
+  background: #34495e; /* Warna biru tua/abu-abu gelap */
+  justify-content: flex-start; /* Isi mulai dari atas */
+}
+
+
+/* === KOMPONEN UI === */
+
+/* Header Logo */
+.header {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 10px; margin-bottom: 40px;
+}
+.logo-text { font-size: 22px; font-weight: 500; }
+
+/* Teks Judul Tengah */
+.title-area { text-align: center; margin-bottom: 40px; }
+.title-area h1 { margin: 0; font-size: 24px; font-weight: 500; }
+.title-area p { margin: 5px 0 0 0; font-size: 14px; opacity: 0.9; font-weight: 400; }
+
+/* Area Tombol Lingkaran Besar */
+.button-container {
+  flex-grow: 1;
+  display: flex; justify-content: center; align-items: center;
+  margin-bottom: 40px;
+}
+
+/* Tombol Lingkaran Putih */
+.main-circle-btn {
+  width: 180px; height: 180px;
+  background: white;
+  border-radius: 50%; border: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+.main-circle-btn:active { transform: scale(0.95); }
+
+/* Latar Belakang Hexagon di dalam tombol */
+.hex-bg {
+  width: 100px; height: 100px;
+  /* Menggunakan background image transparan samar seperti di desain */
+  background-color: rgba(240, 240, 240, 0.5);
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Footer Link */
+.footer a {
+  color: white; text-decoration: none; font-size: 13px; opacity: 0.8;
+}
+.footer a:hover { opacity: 1; text-decoration: underline; }
+
+
+/* === STYLE HALAMAN LAPOR (Gambar 8) === */
+.report-form {
+  width: 100%; display: flex; flex-direction: column; gap: 12px;
+}
+
+.report-form label {
+  font-size: 14px; margin-left: 4px; display: flex; align-items: center; gap: 8px;
+}
+
+.report-form input {
+  padding: 14px;
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.7);
+  border-radius: 10px;
+  color: white; outline: none; font-family: 'Poppins', sans-serif;
+}
+.report-form input::placeholder { color: rgba(255,255,255,0.5); }
+
+/* Tombol di Halaman Lapor */
+.btn-blue {
+  padding: 14px; border-radius: 10px; border: none;
+  background: #4A6583; /* Biru keabu-abuan sesuai gambar 8 */
+  color: white; font-weight: 600; cursor: pointer; margin-top: 10px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-grey {
+  padding: 14px; border-radius: 10px; border: none;
+  background: #AAB0B7; /* Abu-abu terang sesuai gambar 8 */
+  color: #333; font-weight: 600; cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Utility */
+.hidden { display: none !important; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
